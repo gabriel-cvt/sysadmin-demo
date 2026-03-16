@@ -1,0 +1,33 @@
+services:
+
+  server:
+    build: ./server
+    container_name: server
+    hostname: server
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "2222:22"
+    networks:
+      - sysadmin
+
+  client1:
+    build: ./client
+    container_name: client1
+    hostname: client1
+    stdin_open: true
+    tty: true
+    networks:
+      - sysadmin
+
+  client2:
+    build: ./client
+    container_name: client2
+    hostname: client2
+    stdin_open: true
+    tty: true
+    networks:
+      - sysadmin
+
+networks:
+  sysadmin:

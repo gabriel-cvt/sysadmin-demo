@@ -1,0 +1,49 @@
+[DEFAULT]
+# ignoreip = 127.0.0.1/8 ::1 192.168.1.0/24
+
+bantime = 5m
+findtime = 1m
+maxretry = 3
+
+# Método de detecção
+# pynotify : recurso do kernel do linux para ser aviso sempre que um arquivo é alterado
+# gamin : igual ao pynotify, mas em sistemas que possuem a biblioteca gamin
+# polling: f2b pergunta ao arquivo de tempos em tempos se há algo novo
+# auto: escolha inteligente
+backend = auto
+# destemail = seu-email@dominio.com
+
+[sshd]
+enabled = true
+port = ssh
+logpath = /var/log/auth.log
+mode = aggressive
+
+[nginx-http-auth]
+enabled = false
+port    = http,https
+logpath = /var/log/nginx/error.log
+
+[nginx-botsearch]
+enabled = false
+port    = http,https
+logpath = /var/log/nginx/access.log
+maxretry = 2
+
+[mysqld-auth]
+enabled = false
+port     = 3306
+logpath  = /var/log/mysql/error.log
+
+[postfix]
+enabled = false
+mode    = more
+port    = smtp,465,587
+logpath = /var/log/mail.log
+
+[web-api-custom]
+enabled = false
+port    = 8080
+filter  = web-api-filter
+logpath = /var/log/sua-api.log
+maxretry = 5
